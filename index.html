@@ -1,3 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBITA — космический туризм</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #05060f;
+    --accent: #4fd1ff;
+    --accent2: #a06bff;
+    --text: #e8ecf5;
+    --muted: #8b93a8;
+    --card: rgba(255, 255, 255, .04);
+    --border: rgba(255, 255, 255, .09);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Фон со звёздами ---------- */
+  #stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .glow-1 { width: 520px; height: 520px; background: rgba(79, 209, 255, .18); top: -180px; left: -140px; }
+  .glow-2 { width: 600px; height: 600px; background: rgba(160, 107, 255, .16); bottom: -260px; right: -200px; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: .25; }
+    50%      { opacity: 1; }
+  }
+
+  /* ---------- Шапка ---------- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px clamp(20px, 5vw, 70px);
+    background: rgba(5, 6, 15, .55);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    font-size: 15px;
+    text-transform: uppercase;
+  }
+
+  .logo-mark {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #bff2ff, var(--accent) 40%, var(--accent2) 75%, #241046 100%);
+    box-shadow: 0 0 18px rgba(79, 209, 255, .6);
+    flex: none;
+  }
+
+  nav { display: flex; gap: 28px; }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color .25s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* ---------- Кнопки ---------- */
+  .btn {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: .3s;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    background: linear-gradient(120deg, var(--accent), var(--accent2));
+    color: #04070f;
+    box-shadow: 0 8px 30px rgba(79, 209, 255, .3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(120, 150, 255, .5);
+  }
+
+  .btn-ghost {
+    border-color: var(--border);
+    color: var(--text);
+    background: rgba(255, 255, 255, .03);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Секции ---------- */
+  main { position: relative; z-index: 1; }
+
+  section { padding: clamp(70px, 10vw, 130px) clamp(20px, 5vw, 70px); }
+  .inner { max-width: 1120px; margin: 0 auto; }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    margin-bottom: 18px;
+  }
+
+  .lead { color: var(--muted); max-width: 600px; font-size: 17px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+Error 404 (Not Found)!!1
+fonts.gstatic.com
+
+
+y: flex;
+    align-items: center;
+    padding-top: 120px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero .inner { display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: center; }
+
+  .hero h1 {
+    font-size: clamp(38px, 6.5vw, 74px);
+    line-height: 1.05;
+    letter-spacing: -.03em;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(110deg, var(--accent), var(--accent2) 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p { color: var(--muted); font-size: 18px; max-width: 520px; margin-bottom: 36px; }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* Планета */
+  .planet-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+  }
+
+  .planet {
+    width: min(320px, 62vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #c9f6ff 0%, #6fe3ff 18%, #2b6cff 45%, #7a2bd6 72%, #150a2e 100%);
+    box-shadow:
+      0 0 90px rgba(79, 209, 255, .35),
+      inset -34px -30px 70px rgba(0, 0, 0, .65);
+    animation: float 9s ease-in-out infinite;
+  }
+
+  .ring {
+    position: absolute;
+    width: min(470px, 88vw);
+    height: min(470px, 88vw);
+    border-radius: 50%;
+    border: 1px solid rgba(79, 209, 255, .35);
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    transform: rotate(-22deg) scaleY(.42);
+    animation: spin 22s linear infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(-12px); }
+    50%      { transform: translateY(12px); }
+  }
+  @keyframes spin { to { transform: rotate(338deg) scaleY(.42); } }
+
+  /* ---------- Статистика ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 42px 0;
+  }
+
+  .stat b {
+    display: block;
+    font-size: clamp(28px, 3.4vw, 40px);
+    letter-spacing: -.02em;
+    background: linear-gradient(120deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  /* ---------- Карточки туров ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 26px;
+    margin-top: 56px;
+  }
+
+  .card {
+    position: relative;
+    padding: 34px 30px;
+    border-radius: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    transition: transform .4s, border-color .4s, box-shadow .4s;
+    overflow: hidden;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(400px circle at 50% 0%, rgba(79, 209, 255, .12), transparent 70%);
+    opacity: 0;
+    transition: opacity .4s;
+    pointer-events: none;
+  }
+
+  .card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(79, 209, 255, .45);
+    box-shadow: 0 24px 60px rgba(79, 209, 255, .13);
+  }
+  .card:hover::after { opacity: 1; }
+
+  .card-ico {
+    width: 52px; height: 52px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    border-radius: 16px;
+    background: rgba(79, 209, 255, .1);
+    border: 1px solid rgba(79, 209, 255, .22);
+    margin-bottom: 22px;
+  }
+
+  .card h3 { font-size: 21px; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+
+  .price {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--accent);
+  }
+  .price small { font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+
+  /* ---------- Шаги ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-top: 56px;
+    counter-reset: step;
+  }
+
+  .step {
+    position: relative;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+  }
+  .step::before {
+
+
+>
+    <div class="inner">
+      <div class="stats reveal">
+        <div class="stat"><b>14</b><span>успешных запусков</span></div>
+        <div class="stat"><b>37</b><span>туристов на орбите</span></div>
+        <div class="stat"><b>6 мес</b><span>средняя подготовка</span></div>
+        <div class="stat"><b>0</b><span>инцидентов на счету</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТУРЫ -->
+  <section id="tours">
+    <div class="inner">
+      <div class="reveal">
+        <span class="eyebrow">Направления</span>
+        <h2>Три способа увидеть Землю снаружи</h2>
+        <p class="lead">Каждая программа включает тренажёрную подготовку, полётный костюм и персонального инструктора.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-ico">🚀</div>
+          <h3>Суборбитальный прыжок</h3>
+          <p>15 минут полёта, из них 4 — в невесомости. Апогей 105 км. Идеальный первый шаг за пределы атмосферы.</p>
+          <div class="price">$250 000 <small>/ человек</small></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico">🛰️</div>
+          <h3>Орбитальная станция</h3>
+          <p>7 дней на низкой околоземной орбите. 16 восходов в сутки, научные эксперименты и выход в открытый космос.</p>
+          <div class="price">$52 000 000 <small>/ человек</small></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico">🌙</div>
+          <h3>Облёт Луны</h3>
+          <p>Шесть суток пути, виток вокруг спутника и вид на обратную сторону, которую не видит никто с Земли.</p>
+          <div class="price">$140 000 000 <small>/ человек</small></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК ЭТО РАБОТАЕТ -->
+  <section id="how">
+    <div class="inner">
+      <div class="reveal">
+        <span class="eyebrow">Процесс</span>
+        <h2>От заявки до старта — четыре шага</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <h3>Заявка и интервью</h3>
+          <p>Заполняете форму, мы связываемся в течение суток и обсуждаем программу.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Медицинский отбор</h3>
+          <p>Полное обследование в нашем центре: сердце, вестибулярный аппарат, зрение.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Подготовка</h3>
+          <p>От 8 недель до 6 месяцев: центрифуга, гидролаборатория, полёты на невесомость.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Старт</h3>
+          <p>Приезд на космодром за 10 дней до запуска, финальные проверки — и вы в космосе.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФОРМА -->
+  <section id="booking">
+    <div class="inner">
+      <div class="cta-box reveal">
+        <div>
+          <span class="eyebrow">Запись</span>
+          <h2>Оставьте заявку на полёт</h2>
+          <p class="lead" id="faq">Расскажем о свободных местах, сроках ближайших запусков и требованиях к состоянию здоровья. Никакого спама — только по делу.</p>
+        </div>
+
+        <form id="booking-form" novalidate>
+          <input type="text" id="name" placeholder="Ваше имя" required>
+          <input type="email" id="email" placeholder="Email" required>
+          <select id="program">
+            <option value="">Выберите программу</option>
+            <option>Суборбитальный прыжок</option>
+            <option>Орбитальная станция</option>
+            <option>Облёт Луны</option>
+            <option>Пока не решил(а)</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Отправить заявку</button>
+          <div class="form-msg" id="form-msg"></div>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки данных.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>© 2029 ORBITA Space Tourism. Вымышленный проект.</div>
+  <div class="footer-links">
+    <a href="#tours">Направления</a>
+    <a href="#how">Процесс</a>
+    <a href="#booking">Контакты</a>
+
+
+counter-increment: step;
+    content: '0' counter(step);
+    position: absolute;
+    top: 18px; right: 0;
+    font-size: 40px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, .06);
+  }
+  .step h3 { font-size: 18px; margin-bottom: 8px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* ---------- Форма ---------- */
+  .cta-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    padding: clamp(34px, 5vw, 64px);
+    border-radius: 28px;
+    background: linear-gradient(140deg, rgba(79, 209, 255, .09), rgba(160, 107, 255, .09));
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+  }
+
+  form { display: grid; gap: 16px; }
+
+  input, select {
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: rgba(5, 6, 15, .6);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  input::placeholder { color: #5c6478; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 209, 255, .15);
+  }
+  select option { background: #0b0e1c; }
+
+  form .btn { width: 100%; margin-top: 6px; }
+
+  .form-note { font-size: 13px; color: var(--muted); text-align: center; }
+
+  .form-msg {
+    display: none;
+    padding: 15px 18px;
+    border-radius: 14px;
+    background: rgba(79, 209, 255, .1);
+    border: 1px solid rgba(79, 209, 255, .35);
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .form-msg.show { display: block; animation: pop .4s ease; }
+
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Подвал ---------- */
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 46px clamp(20px, 5vw, 70px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer a { color: var(--muted); text-decoration: none; transition: color .25s; }
+  footer a:hover { color: var(--accent); }
+  .footer-links { display: flex; gap: 24px; }
+
+  /* ---------- Появление при скролле ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ---------- Адаптив ---------- */
+  max-width: 900px {
+    .hero .inner { grid-template-columns: 1fr; text-align: left; }
+    .planet-wrap { order: -1; min-height: 300px; }
+    .cta-box { grid-template-columns: 1fr; gap: 36px; }
+  }
+
+  max-width: 680px {
+    nav { display: none; }
+    .hero { padding-top: 100px; }
+    .btn { padding: 12px 22px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Фон -->
+<div id="stars"></div>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<!-- Шапка -->
+<header>
+  <div class="logo"><span class="logo-mark"></span>Orbita</div>
+  <nav>
+    <a href="#tours">Направления</a>
+    <a href="#how">Как это работает</a>
+    <a href="#faq">Подготовка</a>
+    <a href="#booking">Записаться</a>
+  </nav>
+  <a href="#booking" class="btn btn-primary">Хочу в космос</a>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <span class="eyebrow">Коммерческие полёты с 2029 года</span>
+        <h1>Космос ближе,
+чем <span>кажется</span></h1>
+        <p>Мы организуем полёты для частных лиц: от короткого суборбитального прыжка до недели на орбитальной станции. Подготовка, медицинский отбор и запуск — под ключ.</p>
+        <div class="hero-actions">
+          <a href="#tours" class="btn btn-primary">Выбрать маршрут</a>
+          <a href="#how" class="btn btn-ghost">Как это работает</a>
+        </div>
+      </div>
+      <div class="planet-wrap">
+        <div class="ring"></div>
+        <div class="planet"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СТАТИСТИКА -->
+  <section style="padding-top:0"
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBITA — космический туризм</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #05060f;
+    --accent: #4fd1ff;
+    --accent2: #a06bff;
+    --text: #e8ecf5;
+    --muted: #8b93a8;
+    --card: rgba(255, 255, 255, .04);
+    --border: rgba(255, 255, 255, .09);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Фон со звёздами ---------- */
+  #stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .glow-1 { width: 520px; height: 520px; background: rgba(79, 209, 255, .18); top: -180px; left: -140px; }
+  .glow-2 { width: 600px; height: 600px; background: rgba(160, 107, 255, .16); bottom: -260px; right: -200px; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: .25; }
+    50%      { opacity: 1; }
+  }
+
+  /* ---------- Шапка ---------- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px clamp(20px, 5vw, 70px);
+    background: rgba(5, 6, 15, .55);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    font-size: 15px;
+    text-transform: uppercase;
+  }
+
+  .logo-mark {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #bff2ff, var(--accent) 40%, var(--accent2) 75%, #241046 100%);
+    box-shadow: 0 0 18px rgba(79, 209, 255, .6);
+    flex: none;
+  }
+
+  nav { display: flex; gap: 28px; }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color .25s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* ---------- Кнопки ---------- */
+  .btn {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: .3s;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    background: linear-gradient(120deg, var(--accent), var(--accent2));
+    color: #04070f;
+    box-shadow: 0 8px 30px rgba(79, 209, 255, .3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(120, 150, 255, .5);
+  }
+
+  .btn-ghost {
+    border-color: var(--border);
+    color: var(--text);
+    background: rgba(255, 255, 255, .03);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Секции ---------- */
+  main { position: relative; z-index: 1; }
+
+  section { padding: clamp(70px, 10vw, 130px) clamp(20px, 5vw, 70px); }
+  .inner { max-width: 1120px; margin: 0 auto; }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    margin-bottom: 18px;
+  }
+
+  .lead { color: var(--muted); max-width: 600px; font-size: 17px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 120px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero .inner { display: grid;
+Error 404 (Not Found)!!1
+fonts.gstatic.com
+
+
+class="stat"><b>37</b><span>туристов на орбите</span></div>
+        <div class="stat"><b>6 мес</b><span>средняя подготовка</span></div>
+        <div class="stat"><b>0</b><span>инцидентов на счету</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТУРЫ -->
+  <section id="tours">
+    <div class="inner">
+      <div class="reveal">
+        <span class="eyebrow">Направления</span>
+        <h2>Три способа увидеть Землю снаружи</h2>
+        <p class="lead">Каждая программа включает тренажёрную подготовку, полётный костюм и персонального инструктора.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-ico">🚀</div>
+          <h3>Суборбитальный прыжок</h3>
+          <p>15 минут полёта, из них 4 — в невесомости. Апогей 105 км. Идеальный первый шаг за пределы атмосферы.</p>
+          <div class="price">$250 000 <small>/ человек</small></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico">🛰️</div>
+          <h3>Орбитальная станция</h3>
+          <p>7 дней на низкой околоземной орбите. 16 восходов в сутки, научные эксперименты и выход в открытый космос.</p>
+          <div class="price">$52 000 000 <small>/ человек</small></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico">🌙</div>
+          <h3>Облёт Луны</h3>
+          <p>Шесть суток пути, виток вокруг спутника и вид на обратную сторону, которую не видит никто с Земли.</p>
+          <div class="price">$140 000 000 <small>/ человек</small></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК ЭТО РАБОТАЕТ -->
+  <section id="how">
+    <div class="inner">
+      <div class="reveal">
+        <span class="eyebrow">Процесс</span>
+        <h2>От заявки до старта — четыре шага</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <h3>Заявка и интервью</h3>
+          <p>Заполняете форму, мы связываемся в течение суток и обсуждаем программу.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Медицинский отбор</h3>
+          <p>Полное обследование в нашем центре: сердце, вестибулярный аппарат, зрение.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Подготовка</h3>
+          <p>От 8 недель до 6 месяцев: центрифуга, гидролаборатория, полёты на невесомость.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Старт</h3>
+          <p>Приезд на космодром за 10 дней до запуска, финальные проверки — и вы в космосе.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФОРМА -->
+  <section id="booking">
+    <div class="inner">
+      <div class="cta-box reveal">
+        <div>
+          <span class="eyebrow">Запись</span>
+          <h2>Оставьте заявку на полёт</h2>
+          <p class="lead" id="faq">Расскажем о свободных местах, сроках ближайших запусков и требованиях к состоянию здоровья. Никакого спама — только по делу.</p>
+        </div>
+
+        <form id="booking-form" novalidate>
+          <input type="text" id="name" placeholder="Ваше имя" required>
+          <input type="email" id="email" placeholder="Email" required>
+          <select id="program">
+            <option value="">Выберите программу</option>
+            <option>Суборбитальный прыжок</option>
+            <option>Орбитальная станция</option>
+            <option>Облёт Луны</option>
+            <option>Пока не решил(а)</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Отправить заявку</button>
+          <div class="form-msg" id="form-msg"></div>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки данных.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>© 2029 ORBITA Space Tourism. Вымышленный проект.</div>
+  <div class="footer-links">
+    <a href="#tours">Направления</a>
+    <a href="#how">Процесс</a>
+    <a href="#booking">Контакты</a>
+  </div>
+</footer>
+
+<script>
+  /* ---------- Генерация звёздного неба ---------- */
+  (function makeStars() {
+    const wrap = document.getElemen
+
+
+t: 700;
+    color: rgba(255, 255, 255, .06);
+  }
+  .step h3 { font-size: 18px; margin-bottom: 8px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* ---------- Форма ---------- */
+  .cta-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    padding: clamp(34px, 5vw, 64px);
+    border-radius: 28px;
+    background: linear-gradient(140deg, rgba(79, 209, 255, .09), rgba(160, 107, 255, .09));
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+  }
+
+  form { display: grid; gap: 16px; }
+
+  input, select {
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: rgba(5, 6, 15, .6);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  input::placeholder { color: #5c6478; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 209, 255, .15);
+  }
+  select option { background: #0b0e1c; }
+
+  form .btn { width: 100%; margin-top: 6px; }
+
+  .form-note { font-size: 13px; color: var(--muted); text-align: center; }
+
+  .form-msg {
+    display: none;
+    padding: 15px 18px;
+    border-radius: 14px;
+    background: rgba(79, 209, 255, .1);
+    border: 1px solid rgba(79, 209, 255, .35);
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .form-msg.show { display: block; animation: pop .4s ease; }
+
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Подвал ---------- */
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 46px clamp(20px, 5vw, 70px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer a { color: var(--muted); text-decoration: none; transition: color .25s; }
+  footer a:hover { color: var(--accent); }
+  .footer-links { display: flex; gap: 24px; }
+
+  /* ---------- Появление при скролле ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ---------- Адаптив ---------- */
+  max-width: 900px {
+    .hero .inner { grid-template-columns: 1fr; text-align: left; }
+    .planet-wrap { order: -1; min-height: 300px; }
+    .cta-box { grid-template-columns: 1fr; gap: 36px; }
+  }
+
+  max-width: 680px {
+    nav { display: none; }
+    .hero { padding-top: 100px; }
+    .btn { padding: 12px 22px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Фон -->
+<div id="stars"></div>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<!-- Шапка -->
+<header>
+  <div class="logo"><span class="logo-mark"></span>Orbita</div>
+  <nav>
+    <a href="#tours">Направления</a>
+    <a href="#how">Как это работает</a>
+    <a href="#faq">Подготовка</a>
+    <a href="#booking">Записаться</a>
+  </nav>
+  <a href="#booking" class="btn btn-primary">Хочу в космос</a>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <span class="eyebrow">Коммерческие полёты с 2029 года</span>
+        <h1>Космос ближе,
+чем <span>кажется</span></h1>
+        <p>Мы организуем полёты для частных лиц: от короткого суборбитального прыжка до недели на орбитальной станции. Подготовка, медицинский отбор и запуск — под ключ.</p>
+        <div class="hero-actions">
+          <a href="#tours" class="btn btn-primary">Выбрать маршрут</a>
+          <a href="#how" class="btn btn-ghost">Как это работает</a>
+        </div>
+      </div>
+      <div class="planet-wrap">
+        <div class="ring"></div>
+        <div class="planet"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СТАТИСТИКА -->
+  <section style="padding-top:0">
+    <div class="inner">
+      <div class="stats reveal">
+        <div class="stat"><b>14</b><span>успешных запусков</span></div>
+        <div
+
+
+d-template-columns: 1.15fr .85fr; gap: 50px; align-items: center; }
+
+  .hero h1 {
+    font-size: clamp(38px, 6.5vw, 74px);
+    line-height: 1.05;
+    letter-spacing: -.03em;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(110deg, var(--accent), var(--accent2) 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p { color: var(--muted); font-size: 18px; max-width: 520px; margin-bottom: 36px; }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* Планета */
+  .planet-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+  }
+
+  .planet {
+    width: min(320px, 62vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #c9f6ff 0%, #6fe3ff 18%, #2b6cff 45%, #7a2bd6 72%, #150a2e 100%);
+    box-shadow:
+      0 0 90px rgba(79, 209, 255, .35),
+      inset -34px -30px 70px rgba(0, 0, 0, .65);
+    animation: float 9s ease-in-out infinite;
+  }
+
+  .ring {
+    position: absolute;
+    width: min(470px, 88vw);
+    height: min(470px, 88vw);
+    border-radius: 50%;
+    border: 1px solid rgba(79, 209, 255, .35);
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    transform: rotate(-22deg) scaleY(.42);
+    animation: spin 22s linear infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(-12px); }
+    50%      { transform: translateY(12px); }
+  }
+  @keyframes spin { to { transform: rotate(338deg) scaleY(.42); } }
+
+  /* ---------- Статистика ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 42px 0;
+  }
+
+  .stat b {
+    display: block;
+    font-size: clamp(28px, 3.4vw, 40px);
+    letter-spacing: -.02em;
+    background: linear-gradient(120deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  /* ---------- Карточки туров ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 26px;
+    margin-top: 56px;
+  }
+
+  .card {
+    position: relative;
+    padding: 34px 30px;
+    border-radius: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    transition: transform .4s, border-color .4s, box-shadow .4s;
+    overflow: hidden;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(400px circle at 50% 0%, rgba(79, 209, 255, .12), transparent 70%);
+    opacity: 0;
+    transition: opacity .4s;
+    pointer-events: none;
+  }
+
+  .card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(79, 209, 255, .45);
+    box-shadow: 0 24px 60px rgba(79, 209, 255, .13);
+  }
+  .card:hover::after { opacity: 1; }
+
+  .card-ico {
+    width: 52px; height: 52px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    border-radius: 16px;
+    background: rgba(79, 209, 255, .1);
+    border: 1px solid rgba(79, 209, 255, .22);
+    margin-bottom: 22px;
+  }
+
+  .card h3 { font-size: 21px; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+
+  .price {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--accent);
+  }
+  .price small { font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+
+  /* ---------- Шаги ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-top: 56px;
+    counter-reset: step;
+  }
+
+  .step {
+    position: relative;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+  }
+  .step::before {
+    counter-increment: step;
+    content: '0' counter(step);
+    position: absolute;
+    top: 18px; right: 0;
+    font-size: 40px;
+    font-weigh
+
+
 tById('stars');
     const frag = document.createDocumentFragment();
 
@@ -66,4 +1241,4 @@ tById('stars');
 </script>
 
 </body>
-</html>
+    </html>
